@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Feliz Navidad mi amor ❤️</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Great+Vibes&family=Montserrat:wght@300;400;600&display=swap');
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      background: linear-gradient(180deg, #0a0e27 0%, #1a1a4e 40%, #2d1b4e 100%);
+      overflow-x: hidden;
+      font-family: 'Montserrat', sans-serif;
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    /* Nieve */
+    .snowflake {
+      position: fixed;
+      top: -10px;
+      color: #fff;
+      font-size: 1em;
+      font-family: Arial;
+      text-shadow: 0 0 5px #fff;
+      animation: fall linear infinite;
+      z-index: 1;
+      pointer-events: none;
+      opacity: 0.8;
+    }
+
+    @keyframes fall {
+      to {
+        transform: translateY(100vh) rotate(360deg);
+      }
+    }
+
+    /* Luces de Navidad */
+    .lights {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 12px;
+      background: repeating-linear-gradient(
+        90deg,
+        #ff0000 0px,
+        #ff0000 20px,
+        #00ff00 20px,
+        #00ff00 40px,
+        #ffff00 40px,
+        #ffff00 60px,
+        #0000ff 60px,
+        #0000ff 80px
+      );
+      animation: blink 1.2s infinite alternate;
+      z-index: 10;
+      box-shadow: 0 0 20px rgba(255,255,255,0.6);
+    }
+
+    @keyframes blink {
+      0% { filter: brightness(1); }
+      100% { filter: brightness(1.6); }
+    }
+
+    /* Contenedor principal */
+    .container {
+      position: relative;
+      z-index: 5;
+      text-align: center;
+      padding: 20px;
+      max-width: 650px;
+      width: 95%;
+    }
+
+    h1 {
+      font-family: 'Great Vibes', cursive;
+      font-size: 3.8rem;
+      color: #ff6b6b;
+      text-shadow: 0 0 20px rgba(255,107,107,0.7);
+      margin-bottom: 10px;
+      animation: glow 2s ease-in-out infinite alternate;
+    }
+
+    @keyframes glow {
+      from { text-shadow: 0 0 10px #ff6b6b, 0 0 20px #ff6b6b; }
+      to { text-shadow: 0 0 20px #ff6b6b, 0 0 40px #ff6b6b, 0 0 60px #ff4757; }
+    }
+
+    .subtitle {
+      font-size: 1.3rem;
+      color: #ffd700;
+      margin-bottom: 30px;
+      letter-spacing: 2px;
+    }
+
+    /* Árbol de Navidad */
+    .tree {
+      font-size: 5rem;
+      margin: 20px 0;
+      animation: sway 3s ease-in-out infinite;
+      display: inline-block;
+    }
+
+    @keyframes sway {
+      0%, 100% { transform: rotate(-3deg); }
+      50% { transform: rotate(3deg); }
+    }
+
+    /* Carta / regalo */
+    .gift-box {
+      background: rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(12px);
+      border: 2px solid rgba(255, 215, 0, 0.4);
+      border-radius: 20px;
+      padding: 30px 25px;
+      margin: 20px auto;
+      max-width: 500px;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.4);
+      transition: all 0.5s ease;
+    }
+
+    .gift-box.opened {
+      background: rgba(255, 255, 255, 0.12);
+      border-color: #ff6b6b;
+    }
+
+    .message {
+      font-size: 1.15rem;
+      line-height: 1.7;
+      color: #f0e6ff;
+      margin-bottom: 20px;
+      display: none;
+    }
+
+    .message.show {
+      display: block;
+      animation: fadeIn 1s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(15px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .btn {
+      background: linear-gradient(135deg, #ff6b6b, #ee5a24);
+      color: white;
+      border: none;
+      padding: 14px 35px;
+      font-size: 1.1rem;
+      border-radius: 50px;
+      cursor: pointer;
+      font-weight: 600;
+      letter-spacing: 1px;
+      box-shadow: 0 8px 25px rgba(255,107,107,0.4);
+      transition: all 0.3s ease;
+      margin-top: 10px;
+    }
+
+    .btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 30px rgba(255,107,107,0.6);
+    }
+
+    .btn:active {
+      transform: translateY(0);
+    }
+
+    .hearts {
+      margin-top: 25px;
+      font-size: 1.8rem;
+      animation: heartbeat 1.5s infinite;
+    }
+
+    @keyframes heartbeat {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.2); }
+    }
+
+    .from {
+      margin-top: 30px;
+      font-size: 0.95rem;
+      color: #aaa;
+      font-style: italic;
+    }
+
+    .name {
+      color: #ffd700;
+      font-weight: 600;
+    }
+
+    /* Estrellas de fondo */
+    .star {
+      position: fixed;
+      background: white;
+      border-radius: 50%;
+      animation: twinkle 2s infinite alternate;
+      z-index: 0;
+    }
+
+    @keyframes twinkle {
+      from { opacity: 0.3; }
+      to { opacity: 1; }
+    }
+
+    /* Responsive */
+    @media (max-width: 500px) {
+      h1 { font-size: 2.8rem; }
+      .tree { font-size: 4rem; }
+      .gift-box { padding: 20px 15px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="lights"></div>
+
+  <div class="container">
+    <h1>Feliz Navidad</h1>
+    <p class="subtitle">mi querida Leonela</p>
+
+    <div class="tree">🎄</div>
+
+    <div class="gift-box" id="gift">
+      <p style="font-size: 1.3rem; margin-bottom: 15px;">🎁 Tienes un regalo especial 🎁</p>
+      
+      <button class="btn" id="openBtn" onclick="openGift()">Abrir regalo</button>
+
+      <div class="message" id="message">
+        <p>
+          Aunque la distancia nos separe esta Navidad,<br>
+          mi corazón está contigo en cada momento.<br><br>
+          Quiero que sepas que eres lo más lindo que me ha pasado<br>
+          y que cada día pienso en ti, en tu sonrisa,<br>
+          en cómo me haces sentir vivo.<br><br>
+          Esta noche de Navidad te mando todo mi amor,<br>
+          mis abrazos más fuertes y un beso muy largo<br>
+          que viaje a través de los kilómetros<br>
+          hasta llegar a ti.<br><br>
+          <strong>Te amo más de lo que las palabras pueden decir.</strong><br>
+          Pronto estaremos juntos otra vez… y cuando lo estemos,<br>
+          vamos a celebrar esta y todas las Navidades que nos faltan.
+        </p>
+
+        <div class="hearts">❤️ ❄️ ❤️ ❄️ ❤️</div>
+      </div>
+    </div>
+
+    <p class="from">
+      Con todo mi amor,<br>
+      <span class="name">Tu novio</span> ❤️
+    </p>
+  </div>
+
+  <script>
+    // Crear nieve
+    function createSnow() {
+      const snowflake = document.createElement('div');
+      snowflake.classList.add('snowflake');
+      snowflake.innerHTML = '❄';
+      snowflake.style.left = Math.random() * 100 + 'vw';
+      snowflake.style.fontSize = (Math.random() * 12 + 10) + 'px';
+      snowflake.style.animationDuration = (Math.random() * 4 + 4) + 's';
+      snowflake.style.opacity = Math.random() * 0.7 + 0.3;
+      document.body.appendChild(snowflake);
+
+      setTimeout(() => {
+        snowflake.remove();
+      }, 8000);
+    }
+
+    setInterval(createSnow, 180);
+
+    // Crear estrellas
+    function createStars() {
+      for (let i = 0; i < 60; i++) {
+        const star = document.createElement('div');
+        star.classList.add('star');
+        star.style.width = Math.random() * 3 + 1 + 'px';
+        star.style.height = star.style.width;
+        star.style.left = Math.random() * 100 + 'vw';
+        star.style.top = Math.random() * 100 + 'vh';
+        star.style.animationDelay = Math.random() * 2 + 's';
+        document.body.appendChild(star);
+      }
+    }
+    createStars();
+
+    // Abrir regalo
+    function openGift() {
+      const message = document.getElementById('message');
+      const btn = document.getElementById('openBtn');
+      const gift = document.getElementById('gift');
+
+      message.classList.add('show');
+      gift.classList.add('opened');
+      btn.style.display = 'none';
+
+      // Pequeña lluvia de corazones al abrir
+      for (let i = 0; i < 15; i++) {
+        setTimeout(() => {
+          const heart = document.createElement('div');
+          heart.innerHTML = '❤️';
+          heart.style.position = 'fixed';
+          heart.style.left = Math.random() * 100 + 'vw';
+          heart.style.top = '-30px';
+          heart.style.fontSize = (Math.random() * 20 + 15) + 'px';
+          heart.style.animation = `fall ${Math.random() * 3 + 3}s linear forwards`;
+          heart.style.zIndex = '20';
+          document.body.appendChild(heart);
+          setTimeout(() => heart.remove(), 6000);
+        }, i * 100);
+      }
+    }
+  </script>
+</body>
+</html>
